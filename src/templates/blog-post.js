@@ -15,7 +15,7 @@ const BlogPost = ({ pageContext, data, location}) => {
   return (
 <BasePage pageContext={pageContext} pageTitle={data.markdownRemark.frontmatter.title} location={location} image={data.markdownRemark.frontmatter.featuredImage} description={data.markdownRemark.excerpt}>
             <section itemScope="Article" itemType="https://schema.org/Article" className={data.markdownRemark.fields.collection}>
-                <div className="container px-5 my-5">
+                <div className="container px-2 px-lg-5 my-2 my-lg-5">
                     <div className="row gx-5">
                         <div className="col-lg-9">
                             {data.markdownRemark.frontmatter.title && <h1 itemProp="name" className="d-none">{data.markdownRemark.frontmatter.title}</h1>}
