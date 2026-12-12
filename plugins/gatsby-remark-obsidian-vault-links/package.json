@@ -1,0 +1,8 @@
+{
+  "name": "gatsby-remark-obsidian-vault-links",
+  "version": "1.0.0",
+  "description": "Rewrite Obsidian vault links ([[wikilinks]] and vault-relative .md links) to the URLs the site publishes",
+  "main": "index.js",
+  "private": true,
+  "license": "0BSD"
+}
