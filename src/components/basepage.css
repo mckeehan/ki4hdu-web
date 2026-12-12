@@ -477,3 +477,22 @@ pre {
 .wpt-cmt > tr {
   margin: 0px;
 }
+
+.img-phone {
+  display: block;
+  max-width: min(320px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+figure:has(> .img-phone) {
+  float: right;
+  clear: right;
+  width: min(280px, 100%);
+  margin: .25rem 0 1rem 1.5rem;
+}
+figure:has(> .img-phone) .img-phone { max-width: 100%; }
+
+@media (max-width: 576px) {
+  figure:has(> .img-phone) { float: none; margin: 1rem auto; }
+}

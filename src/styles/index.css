@@ -21,3 +21,5 @@ pre {
   -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 40px), transparent 100%);
   mask-image: linear-gradient(to bottom, black calc(100% - 40px), transparent 100%);
 }
+
+.img-phone { max-width: min(320px, 100%); height: auto; display: block; margin: 0 auto; }
