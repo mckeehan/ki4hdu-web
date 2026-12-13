@@ -1,54 +1,49 @@
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby minimal starter
-</h1>
+# ki4hdu-web
 
-## 🚀 Quick start
+Gatsby source for [ki4hdu.com](https://ki4hdu.com), the personal website of William McKeehan (KI4HDU).
 
-1.  **Create a Gatsby site.**
+The site is built from content kept outside this repository:
 
-    Use the Gatsby CLI to create a new site, specifying the minimal starter.
+| Source | Local path | Published at |
+|---|---|---|
+| Obsidian vault `Blog/` | `blog/` | `/blog/...` |
+| Obsidian vault `Public/` | `notes/` | `/...` and `/notes` |
+| Obsidian vault `MapData/` (markdown, GPX, KML) | `gpx/` | `/maps/...` |
+| digiKam MySQL database (`digikam4`) | n/a | `/photos/...`, `/phototags/...` |
 
-    ```shell
-    # create a new Gatsby site using the minimal starter
-    npm init gatsby
-    ```
+`blog/`, `notes/` and `gpx/` are symlinks into the vault and are git-ignored. Blog posts and notes are published only when their frontmatter has `public: yes`. Frontmatter `tags` also generate `/tags/...` pages.
 
-2.  **Start developing.**
+## Obsidian links
 
-    Navigate into your new site’s directory and start it up.
+`plugins/gatsby-remark-obsidian-vault-links` rewrites Obsidian links into site URLs: `[[Note]]`, `[[Note|Alias]]`, `[[Note#Heading]]`, and vault-path markdown links such as `[text](Public/Folder/Note.md)`. A link to a note that is not published is rendered as plain text, and the build logs a warning. Embeds (`![[...]]`), PDFs, images and `==highlights==` are handled by [gatsby-remark-obsidian](https://github.com/mckeehan/gatsby-remark-obsidian).
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+The plugin's `collections` option in `gatsby-config.js` maps each vault folder to its local path and URL prefix. Keep it in step with the page paths in `gatsby-node.js`.
 
-3.  **Open the code and start customizing!**
+## Building
 
-    Your site is now running at http://localhost:8000!
+You need Node, the three content symlinks, and a local MySQL server with the digiKam database (see `gatsby-source-mysql` in `gatsby-config.js`).
 
-    Edit `src/pages/index.js` to see your site update in real-time!
+```bash
+npm install
+```
 
-4.  **Learn more**
+```bash
+make develop   # clean, then gatsby develop on 0.0.0.0
+```
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
+```bash
+make build     # gatsby build into public/
+```
 
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
+```bash
+make publish   # build, then rsync public/ to /Library/WebServer/ki4hdu.com
+```
 
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
+## Layout
 
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-## 🚀 Quick start (Gatsby Cloud)
-
-Deploy this starter with one click on [Gatsby Cloud](https://www.gatsbyjs.com/cloud/):
-
-[<img src="https://www.gatsbyjs.com/deploynow.svg" alt="Deploy to Gatsby Cloud">](https://www.gatsbyjs.com/dashboard/deploynow?url=https://github.com/gatsbyjs/gatsby-starter-minimal)
+- `gatsby-node.js`: slugs and page creation for blog, notes, maps, photos and tags
+- `src/templates/`: page templates
+- `src/components/`: shared components (layout, cards, Leaflet map, search, TOC)
+- `src/pages/`: home, photos index, tags, 404
+- `static/`: files copied as-is (GPX icons, etc.)
+- `plugins/`: local Gatsby plugins
